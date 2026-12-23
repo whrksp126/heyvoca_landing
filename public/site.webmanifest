@@ -1,13 +1,13 @@
 {
   "name": "헤이보카 (Hey, Voca!)",
   "short_name": "헤이보카",
-  "description": "잊기 전에 다시 만나는 영어·일본어 단어장",
+  "description": "가장 간편한 영어·일본어 단어 학습",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#FBF7EF",
-  "theme_color": "#FC9B70",
+  "theme_color": "#FBF7EF",
   "lang": "ko-KR",
   "icons": [
     {

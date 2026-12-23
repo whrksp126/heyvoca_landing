@@ -1,4 +1,4 @@
-// 스토어용 앱 캡처(heyvoca_app/docs/launch/store/raw/*.png)를 랜딩용 webp 로 옮긴다.
+// 스토어용 앱 캡처(heyvoca_app/docs/launch/store/raw_v2/*.png)를 랜딩용 webp 로 옮긴다.
 // 캡처가 바뀌면: node scripts/screens.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const RAW = path.resolve(ROOT, '../heyvoca_app/docs/launch/store/raw');
+const RAW = path.resolve(ROOT, '../heyvoca_app/docs/launch/store/raw_v2');
 const OUT = path.join(ROOT, 'public/images/screens');
-const NAMES = ['home', 'plant_word', 'stats', 'quiz_choice', 'quiz_correct', 'quiz_spell', 'quiz_sentence', 'streak', 'books', 'ja'];
+const NAMES = ['home', 'choice', 'books', 'stats'];
 
 fs.mkdirSync(OUT, { recursive: true });
 for (const name of NAMES) {

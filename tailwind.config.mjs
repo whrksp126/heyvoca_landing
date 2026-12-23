@@ -17,6 +17,7 @@ export default {
           'ink-2': '#7F6253',
           outline: '#6B4632',
           accent: '#C45F3C',
+          'accent-deep': '#B0502F',
         },
         ink: '#0A0A0A',
         sub: '#5C5C5C',
@@ -81,17 +82,7 @@ export default {
       },
       boxShadow: {
         ring: '0 0 0 4px rgba(214,113,79,0.4)',
-        'hv-card': '0 3px 0 #EEE2CE',
-        'hv-phone': '0 16px 32px -12px rgba(91,58,46,0.3)',
-      },
-      keyframes: {
-        floatY: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-8px)' },
-        },
-      },
-      animation: {
-        'float-y': 'floatY 5s ease-in-out infinite',
+        'hv-phone': '0 12px 28px -18px rgba(91,58,46,0.25)',
       },
     },
   },

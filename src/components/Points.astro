@@ -1,0 +1,21 @@
+---
+import PhoneShot from './PhoneShot.astro';
+
+const POINTS = [
+  { title: '복습은 알아서', body: '다시 볼 때가 된 단어를 골라 줘요.', shot: 'choice', alt: '단어의 뜻을 고르는 학습 화면' },
+  { title: '단어장은 원하는 것만', body: '수능, 토익, JLPT 등에서 필요한 것을 담아요.', shot: 'books', alt: '단어장을 고르는 상점 화면' },
+  { title: '취약 단어만 따로', body: '자주 틀린 단어를 모아 다시 공부해요.', shot: 'stats', alt: '취약 단어 목록이 있는 통계 화면' },
+];
+---
+
+<section class="border-y border-hv-line bg-hv-sheet py-20 md:py-28" aria-label="주요 기능">
+  <ul class="container-content grid gap-20 md:grid-cols-3 md:gap-8">
+    {POINTS.map((p) => (
+      <li class="flex flex-col items-center text-center">
+        <h2 class="font-hv text-[26px] leading-[1.4] text-hv-ink">{p.title}</h2>
+        <p class="mb-8 mt-2 text-pretty text-body text-hv-ink-2">{p.body}</p>
+        <PhoneShot name={p.shot} alt={p.alt} class="mt-auto" />
+      </li>
+    ))}
+  </ul>
+</section>

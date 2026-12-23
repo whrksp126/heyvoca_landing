@@ -3,7 +3,7 @@ import { APPSTORE_URL, PLAYSTORE_URL } from '../data/storeLinks';
 ---
 
 <header
-  class="sticky top-0 z-50 w-full border-b border-hv-line bg-hv-bg/95 backdrop-blur-[6px]"
+  class="sticky top-0 z-50 w-full border-b border-hv-line bg-hv-bg"
 >
   <div class="container-content flex h-16 items-center justify-between">
     <a href="/" aria-label="헤이보카 홈" class="inline-flex items-center">
@@ -17,44 +17,12 @@ import { APPSTORE_URL, PLAYSTORE_URL } from '../data/storeLinks';
       />
     </a>
 
-    <nav aria-label="주요 메뉴" class="hidden items-center gap-7 font-hv md:flex">
-      <a href="/#grow" class="nav-link">자라는 단어</a>
-      <a href="/#study" class="nav-link">문제</a>
-      <a href="/#daily" class="nav-link">연속 학습</a>
-      <a href="/#books" class="nav-link">단어장</a>
-      <a href="/#dictionary" class="nav-link">사전</a>
-    </nav>
-
-    <div class="flex items-center gap-2">
-      <a
-        href={APPSTORE_URL}
-        data-store="app_store"
-        data-location="header"
-        target="_blank"
-        rel="noopener"
-        aria-label="App Store에서 받기"
-        class="hidden text-body-sm font-medium text-hv-ink-2 hover:text-hv-ink lg:inline-flex"
-      >
-        iOS
-      </a>
-      <a
-        href={PLAYSTORE_URL}
-        data-store="play_store"
-        data-location="header"
-        target="_blank"
-        rel="noopener"
-        aria-label="Google Play에서 받기"
-        class="hidden text-body-sm font-medium text-hv-ink-2 hover:text-hv-ink lg:inline-flex"
-      >
-        Android
-      </a>
-      <a
-        id="header-get-app"
-        href="/#download"
-        data-appstore={APPSTORE_URL}
-        data-playstore={PLAYSTORE_URL}
-        class="jelly jelly-main !min-h-[40px] !px-5 text-body-sm">앱 받기</a>
-    </div>
+    <a
+      id="header-get-app"
+      href="/#download"
+      data-appstore={APPSTORE_URL}
+      data-playstore={PLAYSTORE_URL}
+      class="btn-store btn-store-main !min-h-[40px] !px-5 text-body-sm">앱 받기</a>
   </div>
 </header>
 

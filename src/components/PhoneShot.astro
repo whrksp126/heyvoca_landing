@@ -1,30 +1,30 @@
 ---
-// 앱 화면 캡처 액자. names 중 public/images/screens 에 있는 첫 캡처를 보여 준다.
-import fs from 'node:fs';
+// 앱 화면 캡처 액자. 높이는 이미지 비율을 그대로 따른다.
 import path from 'node:path';
+import sharp from 'sharp';
 
 interface Props {
-  names: string[];
+  name: string;
   alt: string;
   eager?: boolean;
   class?: string;
 }
 
-const { names, alt, eager = false, class: cls = '' } = Astro.props;
-const name = names.find((n) => fs.existsSync(path.resolve(`public/images/screens/${n}.webp`)));
+const { name, alt, eager = false, class: cls = '' } = Astro.props;
+const { width, height } = await sharp(path.resolve(`public/images/screens/${name}.webp`)).metadata();
 ---
 
-<figure class={`mx-auto w-full max-w-[260px] ${cls}`}>
-  <div class="rounded-[40px] border-[3px] border-hv-outline bg-hv-outline p-[5px] shadow-hv-phone">
-    <div class="relative aspect-[1206/2622] overflow-hidden rounded-[32px] bg-hv-bg">
-      {name ? (
-        <img src={`/images/screens/${name}.webp`} alt={alt} width="600" height="1304" class="h-full w-full object-cover object-top" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
-      ) : (
-        <div class="flex h-full w-full flex-col items-center justify-center gap-3 px-6 text-center" role="img" aria-label={alt}>
-          <img src="/images/hv/bunny-books.webp" alt="" width="292" height="512" class="h-auto w-24" loading="lazy" />
-          <p class="font-hv text-hv-ink-2">{alt}</p>
-        </div>
-      )}
-    </div>
+<figure class:list={['mx-auto w-full max-w-[260px]', cls]}>
+  <div class="overflow-hidden rounded-[32px] border border-hv-line bg-hv-bg p-1.5 shadow-hv-phone">
+    <img
+      src={`/images/screens/${name}.webp`}
+      alt={alt}
+      width={width}
+      height={height}
+      class="h-auto w-full rounded-[26px]"
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      decoding="async"
+    />
   </div>
 </figure>

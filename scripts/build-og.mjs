@@ -58,8 +58,8 @@ async function main() {
             style: { display: 'flex', flexDirection: 'column', width: 660 },
             children: [
               line('영어 · 일본어 단어 학습 앱', { fontSize: 28, fontWeight: 700, color: '#7F6253', marginBottom: 28 }),
-              line('잊기 전에', { fontSize: 72, fontWeight: 900, lineHeight: 1.25 }),
-              line('다시 만나는 단어장', { fontSize: 72, fontWeight: 900, lineHeight: 1.25, color: '#C45F3C' }),
+              line('가장 간편한', { fontSize: 72, fontWeight: 900, lineHeight: 1.25 }),
+              line('단어 학습', { fontSize: 72, fontWeight: 900, lineHeight: 1.25, color: '#C45F3C' }),
               line('heyvoca.ghmate.com', { fontSize: 24, fontWeight: 400, color: '#7F6253', marginTop: 44 }),
             ],
           },

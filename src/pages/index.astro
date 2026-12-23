@@ -2,26 +2,16 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import Grow from '../components/Grow.astro';
-import Study from '../components/Study.astro';
-import Daily from '../components/Daily.astro';
-import Books from '../components/Books.astro';
-import Dictionary from '../components/Dictionary.astro';
-import Collect from '../components/Collect.astro';
+import Points from '../components/Points.astro';
 import DownloadCTA from '../components/DownloadCTA.astro';
 import Footer from '../components/Footer.astro';
 ---
 
 <BaseLayout title="헤이보카 (Hey, Voca!)" path="/">
   <Header />
-  <main>
+  <main class="bg-hv-bg">
     <Hero />
-    <Grow />
-    <Study />
-    <Daily />
-    <Books />
-    <Dictionary />
-    <Collect />
+    <Points />
     <DownloadCTA />
   </main>
   <Footer />
