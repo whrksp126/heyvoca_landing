@@ -1,0 +1,43 @@
+---
+import { APPSTORE_URL, PLAYSTORE_URL } from '../data/storeLinks';
+
+interface Props {
+  /** GA store_click 의 location 값 */
+  location: string;
+  /** 넓은 화면에서 왼쪽 정렬(첫 화면) */
+  alignStart?: boolean;
+}
+
+const { location, alignStart = false } = Astro.props;
+---
+
+<div class:list={['flex flex-wrap items-center justify-center gap-3', alignStart && 'lg:justify-start']}>
+  <a
+    href={APPSTORE_URL}
+    data-store="app_store"
+    data-location={location}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="jelly jelly-main min-w-[172px]"
+    aria-label="App Store에서 헤이보카 받기"
+  >
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12-1.17.477-2.31 1.137-3.05.762-.93 2.04-1.6 3.027-1.6zM20.5 17.27c-.55 1.27-.81 1.83-1.51 2.95-.99 1.55-2.38 3.48-4.1 3.49-1.53.02-1.92-1-3.99-.99-2.07.01-2.5 1-4.04.99-1.72-.01-3.04-1.78-4.03-3.33C.83 16.86.45 12.27 2.18 9.65c1.23-1.86 3.18-2.95 4.99-2.95 1.85 0 3.02 1.01 4.55 1.01 1.49 0 2.4-1.01 4.55-1.01 1.62 0 3.34.88 4.56 2.4-4 2.2-3.36 7.92.67 8.18z" />
+    </svg>
+    App Store
+  </a>
+  <a
+    href={PLAYSTORE_URL}
+    data-store="play_store"
+    data-location={location}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="jelly jelly-white min-w-[172px]"
+    aria-label="Google Play에서 헤이보카 받기"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M4 3.6c0-1 1.1-1.6 1.9-1.1l13.6 8.4c.8.5.8 1.7 0 2.2L5.9 21.5c-.8.5-1.9-.1-1.9-1.1V3.6z" />
+    </svg>
+    Google Play
+  </a>
+</div>

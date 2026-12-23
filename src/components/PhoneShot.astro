@@ -1,0 +1,30 @@
+---
+// 앱 화면 캡처 액자. names 중 public/images/screens 에 있는 첫 캡처를 보여 준다.
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  names: string[];
+  alt: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const { names, alt, eager = false, class: cls = '' } = Astro.props;
+const name = names.find((n) => fs.existsSync(path.resolve(`public/images/screens/${n}.webp`)));
+---
+
+<figure class={`mx-auto w-full max-w-[260px] ${cls}`}>
+  <div class="rounded-[40px] border-[3px] border-hv-outline bg-hv-outline p-[5px] shadow-hv-phone">
+    <div class="relative aspect-[1206/2622] overflow-hidden rounded-[32px] bg-hv-bg">
+      {name ? (
+        <img src={`/images/screens/${name}.webp`} alt={alt} width="600" height="1304" class="h-full w-full object-cover object-top" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
+      ) : (
+        <div class="flex h-full w-full flex-col items-center justify-center gap-3 px-6 text-center" role="img" aria-label={alt}>
+          <img src="/images/hv/bunny-books.webp" alt="" width="292" height="512" class="h-auto w-24" loading="lazy" />
+          <p class="font-hv text-hv-ink-2">{alt}</p>
+        </div>
+      )}
+    </div>
+  </div>
+</figure>

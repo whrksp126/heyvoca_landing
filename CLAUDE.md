@@ -13,9 +13,10 @@ docker build -t heyvoca_landing:test . && docker run --rm -p 8080:80 heyvoca_lan
 
 ## 디자인
 
-- 메인 핑크 #FF70D4 (`primary-600`), 팔레트는 `tailwind.config.mjs` 참고
-- 폰트: Pretendard Variable (CDN 임포트, `src/styles/global.css`)
-- 자산: `public/images/` (heyvoca_front에서 복사한 로고/캐릭터)
+- 앱(1.2.0) 기본 테마를 따른다: 크림 바탕, 갈색 글자, 코랄 젤리 버튼. 토큰은 `tailwind.config.mjs` 의 `hv.*`
+- 폰트: 제목·버튼 Jua(`public/fonts`, OFL), 본문 Pretendard Variable(CDN)
+- 그림: `heyvoca_app/src/v2/assets/hv/` 를 줄여 `public/images/hv/` 에 둔 것만 쓴다
+- 앱 화면: `heyvoca_app/docs/launch/store/raw/*.png` → `node scripts/screens.mjs` → `public/images/screens/`
 
 ## SEO
 

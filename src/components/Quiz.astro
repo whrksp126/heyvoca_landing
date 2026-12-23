@@ -1,0 +1,85 @@
+---
+// 맛보기 문제 — 맞힐 때마다 밭의 작물이 한 단계 자란다. 저장·전송 없음.
+---
+
+<div id="quiz" class="hv-card mx-auto w-full max-w-md p-6 text-center">
+  <p class="chip">직접 물 줘 보기</p>
+  <div class="mt-4 flex h-[120px] items-end justify-center">
+    <img id="quiz-crop" src="/images/hv/crop1.webp" alt="씨앗" width="215" height="92" class="h-auto max-h-full w-[96px] object-contain" loading="lazy" />
+  </div>
+  <p id="quiz-word" class="mt-4 font-hv text-[34px] text-hv-ink" lang="en">plant</p>
+  <div id="quiz-options" class="mt-4 grid grid-cols-2 gap-3">
+    <button type="button" class="jelly jelly-white">심다</button>
+    <button type="button" class="jelly jelly-white">날다</button>
+    <button type="button" class="jelly jelly-white">자다</button>
+    <button type="button" class="jelly jelly-white">팔다</button>
+  </div>
+  <p id="quiz-msg" class="mt-4 min-h-[24px] text-body-sm text-hv-ink-2" role="status">뜻을 골라 보세요.</p>
+</div>
+
+<script>
+  const QUESTIONS = [
+    { word: 'plant', answer: '심다', options: ['심다', '날다', '자다', '팔다'] },
+    { word: 'water', answer: '물을 주다', options: ['걷다', '물을 주다', '부르다', '닫다'] },
+    { word: 'harvest', answer: '수확하다', options: ['숨기다', '던지다', '수확하다', '빌리다'] },
+  ];
+  const CROPS = [
+    { img: 'crop1', alt: '씨앗' },
+    { img: 'crop3', alt: '새싹' },
+    { img: 'crop5', alt: '무성한 잎' },
+    { img: 'crop7', alt: '다 자란 당근' },
+  ];
+
+  const root = document.getElementById('quiz');
+  if (root) {
+    const word = root.querySelector('#quiz-word') as HTMLElement;
+    const msg = root.querySelector('#quiz-msg') as HTMLElement;
+    const crop = root.querySelector('#quiz-crop') as HTMLImageElement;
+    const buttons = Array.from(root.querySelectorAll('button'));
+    let step = 0;
+    let busy = false;
+
+    const grow = (n: number) => {
+      crop.src = `/images/hv/${CROPS[n].img}.webp`;
+      crop.alt = CROPS[n].alt;
+      crop.classList.remove('pop');
+      void crop.offsetWidth; // 애니메이션 다시 시작
+      crop.classList.add('pop');
+    };
+    const show = (i: number) => {
+      word.textContent = QUESTIONS[i].word;
+      buttons.forEach((b, k) => {
+        b.textContent = QUESTIONS[i].options[k];
+        b.className = 'jelly jelly-white';
+      });
+    };
+
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        if (busy) return;
+        if (step >= QUESTIONS.length) {
+          step = 0;
+          grow(0);
+          show(0);
+          msg.textContent = '뜻을 골라 보세요.';
+          return;
+        }
+        if (b.textContent !== QUESTIONS[step].answer) {
+          b.className = 'jelly jelly-bad shake';
+          msg.textContent = '괜찮아요, 다시 골라 보세요.';
+          return;
+        }
+        busy = true;
+        b.className = 'jelly jelly-good';
+        step += 1;
+        grow(step);
+        const done = step >= QUESTIONS.length;
+        msg.textContent = done ? '당근을 수확했어요. 아무 버튼이나 누르면 처음부터.' : '정답이에요. 쑥 자랐어요.';
+        setTimeout(() => {
+          if (!done) show(step);
+          busy = false;
+        }, 700);
+      }),
+    );
+  }
+</script>

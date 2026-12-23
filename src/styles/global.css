@@ -1,9 +1,9 @@
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css');
 
 @font-face {
-  font-family: 'Cafe24Ssurround';
-  src: url('/fonts/Cafe24Ssurround-v2.0.woff2') format('woff2');
-  font-weight: 400 900;
+  font-family: 'Jua';
+  src: url('/fonts/Jua-Regular.woff2') format('woff2');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -61,17 +61,7 @@
   }
 
   .section {
-    @apply py-20 md:py-[120px];
-  }
-  .section-tight {
-    @apply py-14 md:py-20;
-  }
-
-  .hairline-t {
-    @apply border-t border-hairline;
-  }
-  .hairline-b {
-    @apply border-b border-hairline;
+    @apply scroll-mt-16 py-16 md:py-24;
   }
 
   .eyebrow {
@@ -79,22 +69,48 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary-500 px-6 py-3 text-body font-semibold text-white transition-[transform,background-color,box-shadow] duration-200 hover:bg-primary-600 active:scale-[0.98] focus-visible:shadow-ring;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary-500 px-6 py-3 text-body font-semibold text-white transition-colors hover:bg-primary-600 focus-visible:shadow-ring;
   }
 
-  .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-hairline bg-white px-6 py-3 text-body font-semibold text-ink transition-colors duration-200 hover:border-ink hover:text-ink focus-visible:shadow-ring;
+  /* 앱의 젤리 버튼 — 바닥층으로 두께를 만들고 누르면 내려간다 */
+  .jelly {
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-[18px] border-2 px-5 font-hv text-[18px] transition-transform focus-visible:shadow-ring active:translate-y-[3px];
+  }
+  .jelly-main {
+    background: #fc9b70;
+    border-color: #d6714f;
+    color: #ffffff;
+    text-shadow: 0 1px 2px #a94f2f, 0 0 2px #c4603e;
+    box-shadow: 0 4px 0 #d6714f, inset 0 3px 0 #ffc2a3;
+  }
+  .jelly-white {
+    background: #fffcf5;
+    border-color: #e5d3b5;
+    color: #5b3a2e;
+    box-shadow: 0 4px 0 #e5d3b5;
+  }
+  .jelly-good {
+    background: #c9efe4;
+    border-color: #4fbf8b;
+    color: #5b3a2e;
+    box-shadow: 0 4px 0 #2f9c6a;
+  }
+  .jelly-bad {
+    background: #ffdfc9;
+    border-color: #e5604f;
+    color: #5b3a2e;
+    box-shadow: 0 4px 0 #be402f;
   }
 
-  .btn-quiet {
-    @apply inline-flex items-center gap-1 text-body font-medium text-ink transition-colors hover:text-primary-600;
+  .hv-card {
+    @apply rounded-[20px] border-[1.5px] border-hv-line shadow-hv-card;
+    background-color: #fffcf5;
   }
-
-  .card {
-    @apply rounded-card bg-white shadow-card border border-hairline;
+  .chip {
+    @apply inline-flex items-center rounded-full border-[1.5px] border-[#E9B763] bg-hv-soft px-4 py-1.5 font-hv text-body-sm text-hv-ink;
   }
-  .card-surface {
-    @apply rounded-card bg-surface;
+  .nav-link {
+    @apply text-hv-ink hover:text-hv-accent;
   }
 }
 
@@ -105,35 +121,25 @@
   .text-pretty {
     text-wrap: pretty;
   }
-  .mask-fade-x {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-            mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  /* 배경 도장 패턴(앱 홈과 같은 씨앗·새싹·점) */
+  .pattern {
+    background-color: #fbf7ef;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='208' height='148'%3E%3Cg fill='%23EFE6D6'%3E%3Cpath d='M30 20c6 3 7 13 0 18-7-4-6-15 0-18z'/%3E%3Ccircle cx='134' cy='30' r='4'/%3E%3Cpath d='M180 90c6 4 6 13-2 17-6-5-5-15 2-17z'/%3E%3C/g%3E%3Cpath fill='%23DCECE0' d='M82 103v-9c-3-8-10-9-13-6 3 5 9 7 12 2 3-8 10-9 13-6-3 5-9 7-11 6v13z'/%3E%3C/svg%3E");
   }
-
-  .scrollbar-pink {
-    scrollbar-width: thin;
-    scrollbar-color: #FF70D4 #FFEEFA;
+  .pop {
+    animation: pop 0.45s ease-out;
   }
-  .scrollbar-pink::-webkit-scrollbar {
-    width: 8px;
-    background: #FFEEFA;
+  .shake {
+    animation: shake 0.35s ease-in-out;
   }
-  .scrollbar-pink::-webkit-scrollbar-thumb {
-    background: #FF70D4;
-    border-radius: 8px;
+  @keyframes pop {
+    0% { transform: scale(0.6); }
+    60% { transform: scale(1.15); }
+    100% { transform: scale(1); }
   }
-  .scrollbar-pink::-webkit-scrollbar-track {
-    background: #FFEEFA;
-    border-radius: 8px;
-  }
-
-  /* 스크롤바 숨김 — 실서비스 heyvoca_front/src/index.css 동일 */
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
+  @keyframes shake {
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
   }
 }
 
@@ -144,7 +150,8 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  [data-reveal] {
+  [data-reveal],
+  [data-reveal-stagger] > * {
     opacity: 1 !important;
     transform: none !important;
   }

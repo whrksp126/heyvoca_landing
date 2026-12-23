@@ -1,0 +1,25 @@
+---
+import SectionTitle from './SectionTitle.astro';
+---
+
+<section class="section pattern" aria-labelledby="collect-h2">
+  <div class="container-content">
+    <SectionTitle id="collect-h2" eyebrow="모으는 재미">
+      업적을 달고,<br class="md:hidden" /> 헤이를 꾸며요
+      <Fragment slot="lead">업적을 채우면 배지와 보석을 받아요. 아바타, 프레임, 코스튬, 화면 테마는 내 취향대로.</Fragment>
+    </SectionTitle>
+
+    <ul class="mx-auto mt-10 grid max-w-2xl grid-cols-4 gap-3" data-reveal-stagger>
+      {['purple', 'green', 'yellow', 'red'].map((c) => (
+        <li><img src={`/images/hv/badge-${c}.webp`} alt="업적 배지" width="180" height="186" class="h-auto w-full" loading="lazy" /></li>
+      ))}
+    </ul>
+    <ul class="mx-auto mt-6 grid max-w-md grid-cols-4 gap-3" data-reveal-stagger>
+      {['safari', 'cool', 'chef', 'crown'].map((c) => (
+        <li class="hv-card flex items-center justify-center p-2">
+          <img src={`/images/hv/av-${c}.webp`} alt="꾸민 토끼 헤이" width="140" height="170" class="h-auto w-full" loading="lazy" />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

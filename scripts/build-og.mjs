@@ -35,12 +35,6 @@ async function loadFont(name, url) {
   return buf;
 }
 
-function readImageAsDataUrl(relPath) {
-  const buf = fs.readFileSync(path.join(ROOT, relPath));
-  const ext = path.extname(relPath).slice(1).toLowerCase();
-  return `data:image/${ext};base64,${buf.toString('base64')}`;
-}
-
 async function main() {
   const [regular, bold, black] = await Promise.all([
     loadFont('regular', FONT_URLS.regular),
@@ -48,129 +42,33 @@ async function main() {
     loadFont('black', FONT_URLS.black),
   ]);
 
-  const heyCharacter = readImageAsDataUrl('public/images/HeyCharacter.png');
-  const logo = readImageAsDataUrl('public/images/logo_h.png');
+  const toPng = async (name) =>
+    `data:image/png;base64,${(await sharp(path.join(ROOT, 'public/images/hv', `${name}.webp`)).png().toBuffer()).toString('base64')}`;
+  const bunny = await toPng('hero-bunny');
 
+  const line = (text, style = {}) => ({ type: 'div', props: { style: { display: 'flex', ...style }, children: text } });
   const tree = {
     type: 'div',
     props: {
-      style: {
-        width: 1200,
-        height: 630,
-        display: 'flex',
-        backgroundColor: '#F7F7F7',
-        padding: '72px 80px',
-        position: 'relative',
-        fontFamily: 'Pretendard',
-      },
+      style: { width: 1200, height: 630, display: 'flex', alignItems: 'center', backgroundColor: '#FBF7EF', padding: '0 80px', fontFamily: 'Pretendard', color: '#5B3A2E' },
       children: [
-        // 좌측: 카피 + 로고
         {
           type: 'div',
           props: {
-            style: {
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              width: 720,
-              height: '100%',
-            },
+            style: { display: 'flex', flexDirection: 'column', width: 660 },
             children: [
-              // eyebrow
-              {
-                type: 'div',
-                props: {
-                  style: {
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 10,
-                    color: '#8A8A8A',
-                    fontSize: 18,
-                    fontWeight: 500,
-                    letterSpacing: '0.04em',
-                  },
-                  children: [
-                    {
-                      type: 'div',
-                      props: {
-                        style: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#FF70D4' },
-                      },
-                    },
-                    { type: 'div', props: { children: 'HEY, VOCA · iOS · ANDROID · WEB' } },
-                  ],
-                },
-              },
-              // H1
-              {
-                type: 'div',
-                props: {
-                  style: {
-                    display: 'flex',
-                    flexDirection: 'column',
-                    fontSize: 76,
-                    fontWeight: 900,
-                    color: '#0A0A0A',
-                    lineHeight: 1.08,
-                    letterSpacing: '-0.03em',
-                  },
-                  children: [
-                    { type: 'div', props: { children: '그냥 외우세요.' } },
-                    {
-                      type: 'div',
-                      props: {
-                        style: { display: 'flex' },
-                        children: [
-                          { type: 'span', props: { children: '나머진 ' } },
-                          { type: 'span', props: { style: { color: '#FF70D4' }, children: '헤이보카' } },
-                          { type: 'span', props: { children: '가' } },
-                        ],
-                      },
-                    },
-                    { type: 'div', props: { children: '알아서 합니다.' } },
-                  ],
-                },
-              },
-              // 푸터: 로고 + URL
-              {
-                type: 'div',
-                props: {
-                  style: { display: 'flex', alignItems: 'center', gap: 16 },
-                  children: [
-                    { type: 'img', props: { src: logo, height: 28, style: { objectFit: 'contain' } } },
-                    {
-                      type: 'div',
-                      props: {
-                        style: { fontSize: 20, color: '#5C5C5C', fontWeight: 500 },
-                        children: 'heyvoca.ghmate.com',
-                      },
-                    },
-                  ],
-                },
-              },
+              line('영어 · 일본어 단어 학습 앱', { fontSize: 28, fontWeight: 700, color: '#7F6253', marginBottom: 28 }),
+              line('잊기 전에', { fontSize: 72, fontWeight: 900, lineHeight: 1.25 }),
+              line('다시 만나는 단어장', { fontSize: 72, fontWeight: 900, lineHeight: 1.25, color: '#C45F3C' }),
+              line('heyvoca.ghmate.com', { fontSize: 24, fontWeight: 400, color: '#7F6253', marginTop: 44 }),
             ],
           },
         },
-        // 우측: 마스코트
         {
           type: 'div',
           props: {
-            style: {
-              display: 'flex',
-              flex: 1,
-              alignItems: 'center',
-              justifyContent: 'center',
-              height: '100%',
-            },
-            children: [
-              {
-                type: 'img',
-                props: {
-                  src: heyCharacter,
-                  height: 460,
-                  style: { objectFit: 'contain' },
-                },
-              },
-            ],
+            style: { display: 'flex', flex: 1, justifyContent: 'center' },
+            children: [{ type: 'img', props: { src: bunny, width: 400, height: 419 } }],
           },
         },
       ],
