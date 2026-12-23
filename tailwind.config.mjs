@@ -12,6 +12,9 @@ export default {
           sheet: '#FFFDF7',
           card: '#FFFCF5',
           soft: '#FFF0D9',
+          peach: '#FDE3D3',
+          mint: '#E0F1E9',
+          lilac: '#ECE7F7',
           line: '#EEE2CE',
           ink: '#5B3A2E',
           'ink-2': '#7F6253',
@@ -82,7 +85,7 @@ export default {
       },
       boxShadow: {
         ring: '0 0 0 4px rgba(214,113,79,0.4)',
-        'hv-phone': '0 12px 28px -18px rgba(91,58,46,0.25)',
+        'hv-phone': '0 30px 60px -28px rgba(91,58,46,0.38), 0 10px 22px -14px rgba(91,58,46,0.22)',
       },
     },
   },

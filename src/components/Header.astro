@@ -3,7 +3,8 @@ import { APPSTORE_URL, PLAYSTORE_URL } from '../data/storeLinks';
 ---
 
 <header
-  class="sticky top-0 z-50 w-full border-b border-hv-line bg-hv-bg"
+  id="site-header"
+  class="sticky top-0 z-50 w-full border-b border-transparent bg-hv-bg transition-colors data-[scrolled]:border-hv-line data-[scrolled]:bg-hv-bg/80 data-[scrolled]:backdrop-blur"
 >
   <div class="container-content flex h-16 items-center justify-between">
     <a href="/" aria-label="헤이보카 홈" class="inline-flex items-center">
@@ -27,6 +28,11 @@ import { APPSTORE_URL, PLAYSTORE_URL } from '../data/storeLinks';
 </header>
 
 <script>
+  const header = document.getElementById('site-header');
+  const onScroll = () => header?.toggleAttribute('data-scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
   // '앱 받기' 버튼: 모바일은 OS 감지 후 해당 스토어로 직접 연결,
   // 데스크톱/기타는 기본 href(/#download — 홈 다운로드 섹션) 유지.
   // 인앱 웹뷰에서 target=_blank가 차단될 수 있어 모바일은 같은 탭으로 이동.

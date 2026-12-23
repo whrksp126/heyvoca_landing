@@ -1,0 +1,73 @@
+---
+import PhoneShot from './PhoneShot.astro';
+import Icon from './Icon.astro';
+
+const FEATURES = [
+  {
+    label: '복습',
+    title: '다시 볼 단어는 알아서',
+    body: '무엇을 복습할지 고민하지 마세요. 때가 된 단어를 골라 줘요.',
+    checks: ['계획을 세울 필요 없이', '틀린 단어는 더 빨리 다시'],
+    panel: 'bg-hv-peach',
+    shots: [{ name: 'choice', alt: '영어 단어의 뜻을 맞힌 학습 화면' }],
+  },
+  {
+    label: '단어장',
+    title: '원하는 것만 골라 담아요',
+    body: '수능, 토익, JLPT 등에서 지금 필요한 단어장만 공부해요.',
+    checks: ['영어와 일본어 단어장', '직접 만드는 나만의 단어장'],
+    panel: 'bg-hv-soft',
+    shots: [{ name: 'books', alt: '단어장을 고르는 상점 화면' }],
+  },
+  {
+    label: '취약 단어',
+    title: '헷갈리는 것만 따로',
+    body: '자주 틀린 단어가 한곳에 모여, 약한 부분이 바로 보여요.',
+    checks: ['많이 틀린 순서로 정리', '모아서 한 번 더 학습'],
+    panel: 'bg-hv-lilac',
+    shots: [{ name: 'stats', alt: '취약 단어 목록이 있는 통계 화면' }],
+  },
+  {
+    label: '학습 방식',
+    title: '고르고, 직접 써 보고',
+    body: '눈에 익힌 단어를 손끝으로 한 번 더 확인해요.',
+    checks: ['뜻을 고르는 사지선다', '빈칸을 채우는 철자 쓰기'],
+    panel: 'bg-hv-mint',
+    shots: [
+      { name: 'ja', alt: '뜻을 고르는 사지선다 화면' },
+      { name: 'spell', alt: '단어의 철자를 입력하는 화면' },
+    ],
+  },
+];
+---
+
+{FEATURES.map((f, i) => (
+  <section class:list={['py-16 md:py-24', i % 2 === 0 ? 'bg-hv-sheet' : 'bg-hv-bg']} aria-labelledby={`feature-${i}`}>
+    <div class="container-content grid items-center gap-10 md:grid-cols-2 md:gap-12 lg:gap-20">
+      <div class:list={['reveal text-center md:text-left', i % 2 === 1 && 'md:order-2']}>
+        <p class="text-body-sm font-bold text-hv-accent-deep">{f.label}</p>
+        <h2 id={`feature-${i}`} class="mt-3 text-balance font-hv text-[30px] leading-[1.35] text-hv-ink lg:text-[40px]">{f.title}</h2>
+        <p class="mt-4 text-pretty text-body-lg text-hv-ink-2">{f.body}</p>
+        <ul class="mt-6 inline-flex flex-col gap-3 text-left">
+          {f.checks.map((c) => (
+            <li class="flex items-center gap-2.5 text-body font-semibold text-hv-ink">
+              <Icon name="CheckCircle" class="h-6 w-6 shrink-0 text-hv-accent" />
+              {c}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class:list={['reveal flex items-center justify-center rounded-[40px] px-6 py-10 md:py-12', f.panel]}>
+        {f.shots.length === 1 ? (
+          <PhoneShot name={f.shots[0].name} alt={f.shots[0].alt} class="!max-w-[250px]" />
+        ) : (
+          <div class="flex w-full max-w-[420px] items-start justify-center gap-3 pb-6">
+            <PhoneShot name={f.shots[0].name} alt={f.shots[0].alt} class="!mx-0 !w-1/2" />
+            <PhoneShot name={f.shots[1].name} alt={f.shots[1].alt} class="!mx-0 !w-1/2 translate-y-6" />
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+))}

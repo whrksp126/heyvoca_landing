@@ -13,7 +13,7 @@ docker build -t heyvoca_landing:test . && docker run --rm -p 8080:80 heyvoca_lan
 
 ## 디자인
 
-- 앱(1.2.0) 기본 테마를 따른다: 크림 바탕, 갈색 글자, 코랄 버튼. 랜딩은 절제(핵심 메시지 "가장 간편한 단어 학습", 5블록, 움직임 없음). 토큰은 `tailwind.config.mjs` 의 `hv.*`
+- 앱(1.2.0) 기본 테마를 따른다: 크림 바탕, 갈색 글자, 코랄 버튼. 랜딩은 정보는 적게, 짜임은 갖춘다(핵심 메시지 "가장 간편한 단어 학습": 히어로·지그재그 기능 4개·시작 3단계·다운로드 띠, 움직임은 스크롤 등장 `.reveal` 하나). 토큰은 `tailwind.config.mjs` 의 `hv.*`
 - 폰트: 제목·버튼 Jua(`public/fonts`, OFL), 본문 Pretendard Variable(CDN)
 - 그림: `heyvoca_app/src/v2/assets/hv/` 를 줄여 `public/images/hv/` 에 둔 것만 쓴다
 - 앱 화면: `heyvoca_app/docs/launch/store/raw_v2/*.png` → `node scripts/screens.mjs` → `public/images/screens/`

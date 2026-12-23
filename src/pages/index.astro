@@ -2,17 +2,36 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import Points from '../components/Points.astro';
+import Features from '../components/Features.astro';
+import Steps from '../components/Steps.astro';
 import DownloadCTA from '../components/DownloadCTA.astro';
 import Footer from '../components/Footer.astro';
 ---
 
 <BaseLayout title="헤이보카 (Hey, Voca!)" path="/">
+  <!-- 스크립트가 켜진 때에만 등장 효과용 숨김을 건다 -->
+  <script is:inline>document.documentElement.classList.add('js');</script>
   <Header />
   <main class="bg-hv-bg">
     <Hero />
-    <Points />
+    <Features />
+    <Steps />
     <DownloadCTA />
   </main>
   <Footer />
+
+  <script>
+    const items = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    );
+    items.forEach((el) => io.observe(el));
+  </script>
 </BaseLayout>

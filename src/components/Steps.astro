@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+
+const STEPS = [
+  { icon: 'Books', title: '단어장 담기', body: '배울 단어장을 하나 골라요.' },
+  { icon: 'PlayCircle', title: '학습 누르기', body: '홈의 단어 학습을 눌러요.' },
+  { icon: 'ListChecks', title: '결과 살펴보기', body: '통계에서 이번 주를 돌아봐요.' },
+] as const;
+---
+
+<section class="border-t border-hv-line bg-hv-sheet py-16 md:py-20" aria-labelledby="steps-h2">
+  <div class="container-content reveal text-center">
+    <h2 id="steps-h2" class="font-hv text-[28px] leading-[1.35] text-hv-ink md:text-[34px]">이렇게 시작해요</h2>
+    <ol class="mx-auto mt-10 grid max-w-[900px] gap-8 md:grid-cols-3">
+      {STEPS.map((s) => (
+        <li class="flex flex-col items-center">
+          <span class="flex h-16 w-16 items-center justify-center rounded-full bg-hv-soft text-hv-accent-deep">
+            <Icon name={s.icon} class="h-8 w-8" />
+          </span>
+          <h3 class="mt-4 font-hv text-[20px] text-hv-ink">{s.title}</h3>
+          <p class="mt-1 text-body text-hv-ink-2">{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
