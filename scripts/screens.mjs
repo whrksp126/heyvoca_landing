@@ -1,4 +1,4 @@
-// 스토어용 앱 캡처(heyvoca_app/docs/launch/store/raw_v2/*.png)를 랜딩용 webp 로 옮긴다.
+// 스토어용 앱 캡처(heyvoca_app/docs/store/raw_v2/*.png)를 랜딩용 webp 로 옮긴다.
 // 캡처가 바뀌면: node scripts/screens.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const RAW = path.resolve(ROOT, '../heyvoca_app/docs/launch/store/raw_v2');
+const RAW = path.resolve(ROOT, '../heyvoca_app/docs/store/raw_v2');
 const OUT = path.join(ROOT, 'public/images/screens');
 // 랜딩 이름 -> 원본 후보(앞의 것부터)
 const SHOTS = {

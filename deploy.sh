@@ -4,13 +4,13 @@
 set -euo pipefail
 
 SSH_KEY="$HOME/.ssh/ghmate_server"
-SSH_HOST="ghmate@ghmate.iptime.org"
+SSH_HOST="ghmate@origin.ghmate.com"
 SSH_PORT=222
 SERVER_PATH="/srv/projects/heyvoca_landing"
 
 echo "==> 헤이보카 랜딩 배포 시작"
 
-ssh -i "$SSH_KEY" -p "$SSH_PORT" "$SSH_HOST" bash -c "'
+ssh -o HostKeyAlias='[ghmate.iptime.org]:222' -i "$SSH_KEY" -p "$SSH_PORT" "$SSH_HOST" bash -c "'
   set -e
   cd $SERVER_PATH
   echo \"--- git pull ---\"
